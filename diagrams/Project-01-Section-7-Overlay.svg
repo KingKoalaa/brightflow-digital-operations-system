@@ -1,0 +1,17 @@
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1920" height="1080" fill="#0F172A"/>
+
+  <rect x="760" y="300" width="200" height="8" rx="4" fill="#6366F1"/>
+
+  <text x="960" y="400" font-size="28" font-weight="600" text-anchor="middle" fill="#818CF8">NEXT STEPS</text>
+
+  <circle cx="600" cy="500" r="6" fill="#6366F1"/>
+  <text x="630" y="510" font-size="34" font-weight="500" fill="#F8FAFC">Route Telegram alerts by account manager,</text>
+  <text x="630" y="552" font-size="34" font-weight="500" fill="#F8FAFC">not one shared channel</text>
+
+  <circle cx="600" cy="640" r="6" fill="#6366F1"/>
+  <text x="630" y="650" font-size="34" font-weight="500" fill="#F8FAFC">Bring referral and LinkedIn leads into</text>
+  <text x="630" y="692" font-size="34" font-weight="500" fill="#F8FAFC">the same intake flow</text>
+
+  <text x="960" y="820" font-size="22" font-weight="400" text-anchor="middle" fill="#64748B">Project 1 of 5 — BrightFlow Digital Operations System</text>
+</svg>

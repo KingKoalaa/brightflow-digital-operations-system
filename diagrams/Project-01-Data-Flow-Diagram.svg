@@ -1,0 +1,84 @@
+<svg viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="640" fill="#FAFAFA"/>
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#1E293B">Project 1 — Data Flow</text>
+
+  <!-- Form data -->
+  <rect x="30" y="90" width="220" height="130" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="2"/>
+  <text x="140" y="115" font-size="13" font-weight="700" text-anchor="middle" fill="#1E293B">Form Submission</text>
+  <text x="45" y="138" font-size="11" fill="#475569">Name, Email, Company</text>
+  <text x="45" y="155" font-size="11" fill="#475569">Services (checkbox array)</text>
+  <text x="45" y="172" font-size="11" fill="#475569">Project description</text>
+  <text x="45" y="189" font-size="11" fill="#475569">Budget range</text>
+  <text x="45" y="206" font-size="11" fill="#475569">Timeline</text>
+
+  <!-- Gemini transform -->
+  <rect x="330" y="90" width="240" height="130" rx="10" fill="#F3E8FF" stroke="#9333EA" stroke-width="2"/>
+  <text x="450" y="115" font-size="13" font-weight="700" text-anchor="middle" fill="#1E293B">Gemini Output</text>
+  <text x="345" y="138" font-size="11" fill="#475569">category: [array of strings]</text>
+  <text x="345" y="155" font-size="11" fill="#475569">score: integer 1-10</text>
+  <text x="345" y="172" font-size="11" fill="#475569">justification: string</text>
+  <text x="345" y="196" font-size="10" fill="#7C3AED">Transform: raw text in,</text>
+  <text x="345" y="211" font-size="10" fill="#7C3AED">structured JSON out</text>
+
+  <!-- CRM writes -->
+  <rect x="670" y="30" width="230" height="100" rx="10" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+  <text x="785" y="53" font-size="13" font-weight="700" text-anchor="middle" fill="#1E293B">Contacts Row</text>
+  <text x="685" y="75" font-size="10" fill="#475569">Name, Email, Company,</text>
+  <text x="685" y="90" font-size="10" fill="#475569">joined Category, Score,</text>
+  <text x="685" y="105" font-size="10" fill="#475569">Date Added</text>
+
+  <rect x="670" y="150" width="230" height="100" rx="10" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+  <text x="785" y="173" font-size="13" font-weight="700" text-anchor="middle" fill="#1E293B">Deals Row</text>
+  <text x="685" y="195" font-size="10" fill="#475569">Company, Stage: Open,</text>
+  <text x="685" y="210" font-size="10" fill="#475569">Est. Value (budget midpoint),</text>
+  <text x="685" y="225" font-size="10" fill="#475569">joined Category, Score</text>
+
+  <!-- Outbound messages -->
+  <rect x="670" y="270" width="230" height="90" rx="10" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+  <text x="785" y="293" font-size="13" font-weight="700" text-anchor="middle" fill="#1E293B">Email to Client</text>
+  <text x="685" y="315" font-size="10" fill="#475569">Subject: fixed</text>
+  <text x="685" y="330" font-size="10" fill="#475569">Body: joined services list,</text>
+  <text x="685" y="345" font-size="10" fill="#475569">templated around Name/Company</text>
+
+  <rect x="670" y="380" width="230" height="90" rx="10" fill="#CFFAFE" stroke="#0891B2" stroke-width="2"/>
+  <text x="785" y="403" font-size="13" font-weight="700" text-anchor="middle" fill="#1E293B">Telegram Message</text>
+  <text x="685" y="425" font-size="10" fill="#475569">priority_tag + Company +</text>
+  <text x="685" y="440" font-size="10" fill="#475569">joined Category + Score +</text>
+  <text x="685" y="455" font-size="10" fill="#475569">Budget + Timeline + Justification</text>
+
+  <!-- Log payload -->
+  <rect x="960" y="270" width="210" height="200" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="1065" y="293" font-size="13" font-weight="700" text-anchor="middle" fill="#1E293B">Log Payload</text>
+  <text x="975" y="315" font-size="10" fill="#475569">project, scenario, module,</text>
+  <text x="975" y="330" font-size="10" fill="#475569">status, record_id, details,</text>
+  <text x="975" y="345" font-size="10" fill="#475569">duration_ms, executionId</text>
+  <text x="975" y="370" font-size="10" fill="#475569">Sent once per completed</text>
+  <text x="975" y="385" font-size="10" fill="#475569">action step, four times</text>
+  <text x="975" y="400" font-size="10" fill="#475569">per lead, to Activity_Log</text>
+
+  <!-- Priority tag branch -->
+  <rect x="330" y="270" width="240" height="90" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="450" y="293" font-size="13" font-weight="700" text-anchor="middle" fill="#1E293B">priority_tag Variable</text>
+  <text x="345" y="315" font-size="10" fill="#475569">if score ≥ 5: "🔥 High Priority"</text>
+  <text x="345" y="330" font-size="10" fill="#475569">else: "" (empty string)</text>
+  <text x="345" y="345" font-size="10" fill="#475569">Feeds Telegram message only</text>
+
+  <!-- Arrows -->
+  <path d="M250,150 L328,150" stroke="#64748B" stroke-width="2" marker-end="url(#arrow3)" fill="none"/>
+  <path d="M570,120 L668,80" stroke="#64748B" stroke-width="2" marker-end="url(#arrow3)" fill="none"/>
+  <path d="M570,140 L668,190" stroke="#64748B" stroke-width="2" marker-end="url(#arrow3)" fill="none"/>
+  <path d="M570,170 L668,300" stroke="#64748B" stroke-width="2" marker-end="url(#arrow3)" fill="none"/>
+  <path d="M450,220 L450,268" stroke="#64748B" stroke-width="2" marker-end="url(#arrow3)" fill="none"/>
+  <path d="M570,315 L668,415" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow3)" fill="none"/>
+  <path d="M900,320 L958,340" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow3)" fill="none"/>
+  <path d="M900,415 L958,400" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow3)" fill="none"/>
+
+  <text x="30" y="590" font-size="11" fill="#475569">Solid arrows: data written once per lead.</text>
+  <text x="30" y="608" font-size="11" fill="#475569">Dashed arrows: metadata sent to the shared logging system after each write.</text>
+</svg>

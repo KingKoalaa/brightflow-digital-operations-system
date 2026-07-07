@@ -1,0 +1,81 @@
+<svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#F1F5F9"/>
+
+  <!-- INBOX PANEL -->
+  <rect x="40" y="40" width="880" height="820" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="40" y="40" width="880" height="56" rx="14" fill="#FFFFFF"/>
+  <rect x="40" y="82" width="880" height="14" fill="#FFFFFF"/>
+  <line x1="40" y1="96" x2="920" y2="96" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="74" font-size="16" font-weight="700" fill="#1E293B">Inbox</text>
+  <text x="856" y="74" font-size="13" text-anchor="end" fill="#94A3B8">6 unread</text>
+
+  <!-- Row 1 -->
+  <circle cx="72" cy="140" r="5" fill="#2563EB"/>
+  <text x="94" y="136" font-size="15" font-weight="700" fill="#1E293B">New inquiry from Fieldstone Cafe</text>
+  <text x="94" y="156" font-size="13" fill="#64748B">Google Forms &lt;forms-noreply@google.com&gt;</text>
+  <text x="856" y="140" font-size="12" text-anchor="end" fill="#94A3B8">10:14 AM</text>
+  <line x1="64" y1="176" x2="896" y2="176" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Row 2 -->
+  <circle cx="72" cy="216" r="5" fill="#2563EB"/>
+  <text x="94" y="212" font-size="15" font-weight="700" fill="#1E293B">Contact form submission</text>
+  <text x="94" y="232" font-size="13" fill="#64748B">Google Forms &lt;forms-noreply@google.com&gt;</text>
+  <text x="856" y="216" font-size="12" text-anchor="end" fill="#94A3B8">Yesterday, 4:02 PM</text>
+  <line x1="64" y1="252" x2="896" y2="252" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Row 3, read -->
+  <circle cx="72" cy="292" r="5" fill="none"/>
+  <text x="94" y="288" font-size="15" font-weight="400" fill="#64748B">Re: quick question about pricing</text>
+  <text x="94" y="308" font-size="13" fill="#94A3B8">Priya Nair</text>
+  <text x="856" y="292" font-size="12" text-anchor="end" fill="#94A3B8">Yesterday, 11:20 AM</text>
+  <line x1="64" y1="328" x2="896" y2="328" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Row 4 -->
+  <circle cx="72" cy="368" r="5" fill="#2563EB"/>
+  <text x="94" y="364" font-size="15" font-weight="700" fill="#1E293B">New inquiry from Northline Supply Co.</text>
+  <text x="94" y="384" font-size="13" fill="#64748B">Google Forms &lt;forms-noreply@google.com&gt;</text>
+  <text x="856" y="368" font-size="12" text-anchor="end" fill="#94A3B8">Yesterday, 9:47 AM</text>
+  <line x1="64" y1="404" x2="896" y2="404" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Row 5, read -->
+  <circle cx="72" cy="444" r="5" fill="none"/>
+  <text x="94" y="440" font-size="15" font-weight="400" fill="#64748B">Following up on our call</text>
+  <text x="94" y="460" font-size="13" fill="#94A3B8">Dana Whitfield</text>
+  <text x="856" y="444" font-size="12" text-anchor="end" fill="#94A3B8">2 days ago</text>
+  <line x1="64" y1="480" x2="896" y2="480" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Row 6, stale, highlighted -->
+  <rect x="56" y="500" width="848" height="64" rx="8" fill="#FEF3C7"/>
+  <circle cx="72" cy="530" r="5" fill="#CA8A04"/>
+  <text x="94" y="526" font-size="15" font-weight="700" fill="#78350F">New inquiry from Marchetti &amp; Sons</text>
+  <text x="94" y="546" font-size="13" fill="#92400E">Google Forms &lt;forms-noreply@google.com&gt; — 3 days old</text>
+  <text x="888" y="530" font-size="13" font-weight="700" text-anchor="end" fill="#92400E">3 days ago</text>
+
+  <text x="64" y="620" font-size="13" fill="#94A3B8">Leads sit unread for a day, sometimes three, before anyone has time to open them.</text>
+
+  <!-- REPLY PANEL -->
+  <rect x="960" y="40" width="600" height="820" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="960" y="40" width="600" height="56" rx="14" fill="#FFFFFF"/>
+  <line x1="960" y1="96" x2="1560" y2="96" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="984" y="74" font-size="16" font-weight="700" fill="#1E293B">Manual reply, three days later</text>
+
+  <text x="984" y="140" font-size="13" fill="#64748B">To: leads@marchettiandsons.com</text>
+  <text x="984" y="164" font-size="13" fill="#64748B">Subject: Re: your inquiry</text>
+  <text x="984" y="188" font-size="12" fill="#94A3B8">Sent 3 days after the form was submitted</text>
+  <line x1="984" y1="210" x2="1536" y2="210" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="984" y="252" font-size="15" fill="#1E293B">Hi there,</text>
+  <text x="984" y="292" font-size="15" fill="#1E293B">Thanks for reaching out! Sorry for</text>
+  <text x="984" y="314" font-size="15" fill="#1E293B">the delay in getting back to you.</text>
+  <text x="984" y="354" font-size="15" fill="#1E293B">Could you tell me more about</text>
+  <text x="984" y="376" font-size="15" fill="#1E293B">what you're looking for?</text>
+  <text x="984" y="416" font-size="15" fill="#1E293B">Best,</text>
+  <text x="984" y="438" font-size="15" fill="#1E293B">BrightFlow Team</text>
+
+  <line x1="984" y1="480" x2="1536" y2="480" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="984" y="516" font-size="13" fill="#94A3B8">Generic, slow, and identical</text>
+  <text x="984" y="536" font-size="13" fill="#94A3B8">regardless of what the lead</text>
+  <text x="984" y="556" font-size="13" fill="#94A3B8">actually asked for.</text>
+</svg>
