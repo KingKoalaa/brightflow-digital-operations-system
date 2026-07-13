@@ -1,0 +1,108 @@
+<svg viewBox="0 0 1300 950" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="1300" height="950" fill="#f8fafc"/>
+  <text x="650" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Project 2: Client Onboarding — Data Flow</text>
+  <text x="650" y="64" text-anchor="middle" font-size="13" fill="#64748b">What field feeds what, from source to output</text>
+
+  <!-- Deals source -->
+  <rect x="40" y="100" width="280" height="150" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="180" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Deals (BrightFlow CRM)</text>
+  <text x="60" y="145" font-size="11" fill="#334155">Company →</text>
+  <text x="60" y="163" font-size="11" fill="#334155">Stage (watched, = Closed Won) →</text>
+  <text x="60" y="181" font-size="11" fill="#334155">Estimated Value →</text>
+  <text x="60" y="199" font-size="11" fill="#334155">Category →</text>
+  <text x="60" y="217" font-size="10" fill="#94a3b8">Score, Date Opened (not used)</text>
+
+  <!-- Contacts source -->
+  <rect x="40" y="280" width="280" height="130" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="180" y="303" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Contacts (BrightFlow CRM)</text>
+  <text x="60" y="325" font-size="11" fill="#334155">Name →</text>
+  <text x="60" y="343" font-size="11" fill="#334155">Email →</text>
+  <text x="60" y="361" font-size="11" fill="#334155">Company (join key)</text>
+  <text x="60" y="379" font-size="10" fill="#94a3b8">Category, Score, Date Added (not used)</text>
+
+  <line x1="180" y1="410" x2="180" y2="450" stroke="#334155" stroke-width="1.5"/>
+  <line x1="320" y1="175" x2="380" y2="175" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+  <line x1="180" y1="410" x2="180" y2="450" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <!-- Search Rows join -->
+  <rect x="380" y="150" width="260" height="70" rx="8" fill="#0ea5e9"/>
+  <text x="510" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="white">Search Rows join</text>
+  <text x="510" y="192" text-anchor="middle" font-size="10" fill="#e0f2fe">Deals.Company = Contacts.Company</text>
+  <text x="510" y="207" text-anchor="middle" font-size="10" fill="#e0f2fe">→ resolves Name + Email</text>
+
+  <line x1="180" y1="450" x2="380" y2="200" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <line x1="510" y1="220" x2="510" y2="270" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <!-- Gemini prompt inputs -->
+  <rect x="380" y="270" width="260" height="130" rx="8" fill="#ede9fe" stroke="#c4b5fd"/>
+  <text x="510" y="293" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">Gemini Prompt Inputs</text>
+  <text x="400" y="315" font-size="10" fill="#4c1d95">Client name ← Search Rows.Name</text>
+  <text x="400" y="331" font-size="10" fill="#4c1d95">Service type ← Deals.Category</text>
+  <text x="400" y="347" font-size="10" fill="#4c1d95">Deal value ← Deals.Estimated Value</text>
+  <text x="400" y="363" font-size="10" fill="#4c1d95">Onboarding steps ← Company Profile (pasted)</text>
+  <text x="400" y="384" font-size="9" fill="#7c3aed">Prompt forbids checklist content inside the</text>
+  <text x="400" y="397" font-size="9" fill="#7c3aed">email body; forbids an empty checklist array</text>
+
+  <line x1="510" y1="400" x2="510" y2="440" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <!-- Gemini output -->
+  <rect x="380" y="440" width="260" height="110" rx="8" fill="#6366f1"/>
+  <text x="510" y="463" text-anchor="middle" font-size="12" font-weight="700" fill="white">Gemini Output (Result)</text>
+  <text x="400" y="485" font-size="10" fill="#e0e7ff">welcome_email_body</text>
+  <text x="400" y="500" font-size="9" fill="#c7d2fe">3-4 paragraphs, &lt;br&gt;&lt;br&gt; between,</text>
+  <text x="400" y="513" font-size="9" fill="#c7d2fe">no checklist content</text>
+  <text x="400" y="530" font-size="10" fill="#e0e7ff">checklist_items[]</text>
+  <text x="400" y="543" font-size="9" fill="#c7d2fe">4-8 short task strings</text>
+
+  <!-- Estimated value branches to tier -->
+  <line x1="320" y1="175" x2="960" y2="175" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="960" y1="175" x2="960" y2="270" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="850" y="270" width="230" height="70" rx="8" fill="#8b5cf6"/>
+  <text x="965" y="295" text-anchor="middle" font-size="12" font-weight="700" fill="white">Set Variable</text>
+  <text x="965" y="312" text-anchor="middle" font-size="10" fill="#ede9fe">onboarding_tier</text>
+  <text x="965" y="327" text-anchor="middle" font-size="9" fill="#ddd6fe">Estimated Value ≥ threshold → premium</text>
+
+  <!-- Root folder name -->
+  <line x1="510" y1="550" x2="510" y2="600" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="380" y="600" width="260" height="60" rx="8" fill="#f59e0b"/>
+  <text x="510" y="625" text-anchor="middle" font-size="12" font-weight="700" fill="white">Drive Folder Name</text>
+  <text x="510" y="642" text-anchor="middle" font-size="10" fill="#fef3c7">← Search Rows.Name (not Company)</text>
+
+  <!-- Onboarding_Status -->
+  <line x1="510" y1="660" x2="510" y2="700" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+  <line x1="965" y1="340" x2="965" y2="700" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+  <line x1="180" y1="175" x2="180" y2="700" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="180" y1="700" x2="380" y2="700" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a3)"/>
+
+  <rect x="380" y="700" width="700" height="150" rx="8" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="730" y="723" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">Onboarding_Status Row (BDOS Automation Log)</text>
+  <text x="400" y="745" font-size="10" fill="#0c4a6e">Client Name ← Search Rows.Name</text>
+  <text x="400" y="761" font-size="10" fill="#0c4a6e">Submission Date ← now()</text>
+  <text x="400" y="777" font-size="10" fill="#0c4a6e">Deal Reference ← Deals.Company (stand-in, no ID column exists)</text>
+  <text x="400" y="793" font-size="10" fill="#0c4a6e">Onboarding Tier ← Set Variable output</text>
+  <text x="750" y="745" font-size="10" fill="#0c4a6e">Checklist Items ← join(Gemini.checklist_items, ", ")</text>
+  <text x="750" y="761" font-size="10" fill="#0c4a6e">Folder Link ← Drive root folder Web View Link</text>
+  <text x="750" y="777" font-size="10" fill="#0c4a6e">Welcome Email Sent ← false, then true after send confirms</text>
+  <text x="750" y="793" font-size="10" fill="#0c4a6e">Status ← "in_progress" (coordinator sets "complete")</text>
+  <text x="730" y="815" text-anchor="middle" font-size="9" fill="#0369a1">Duplicate client names: Google Drive auto-suffixes the folder; Submission Date lets the coordinator sort to the latest row</text>
+  <text x="730" y="832" text-anchor="middle" font-size="9" fill="#0369a1">Duration (ms) in Activity_Log stays hardcoded to 0, consistent with Project 1</text>
+
+  <!-- Downstream outputs -->
+  <line x1="600" y1="850" x2="600" y2="895" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+  <line x1="900" y1="850" x2="900" y2="895" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="440" y="895" width="320" height="40" rx="6" fill="#0369a1"/>
+  <text x="600" y="920" text-anchor="middle" font-size="11" font-weight="600" fill="white">Outlook email → Search Rows.Email, welcome_email_body</text>
+
+  <rect x="780" y="895" width="320" height="40" rx="6" fill="#10b981"/>
+  <text x="940" y="920" text-anchor="middle" font-size="11" font-weight="600" fill="white">Telegram alert → Name, Tier, Folder Link, Checklist</text>
+</svg>

@@ -17,7 +17,7 @@ The company profile, its team, its lead volume, its client budget range, lives i
 | # | Project | Status | Solves |
 |---|---|---|---|
 | 1 | [Client Intake & Qualification](./Project-01-Client-Intake) | Live | Leads sat unread for a day or two before a human read and replied to them |
-| 2 | Client Onboarding | In progress | New client setup takes hours of repetitive manual work |
+| 2 | [Client Onboarding](./Project-02-Client-Onboarding) | Live | New client setup takes hours of repetitive manual work |
 | 3 | AI Operations Assistant | Planned | Meeting summaries and follow-ups eat into billable time |
 | 4 | Executive Dashboard | Planned | Weekly reporting requires manually compiling numbers from five sheets |
 | 5 | Automation Monitoring | Planned | Automation failures go unnoticed until a client asks why they never heard back |

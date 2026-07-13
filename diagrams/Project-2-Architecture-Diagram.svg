@@ -1,0 +1,142 @@
+<svg viewBox="0 0 1300 850" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="1300" height="850" fill="#f8fafc"/>
+  <text x="650" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Project 2: Client Onboarding — Architecture</text>
+  <text x="650" y="64" text-anchor="middle" font-size="13" fill="#64748b">Systems, connections, and where data lives</text>
+
+  <!-- Data layer -->
+  <rect x="40" y="100" width="1220" height="150" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="60" y="125" font-size="13" font-weight="700" fill="#4338ca">Data Layer — Google Sheets</text>
+
+  <rect x="70" y="145" width="360" height="85" rx="8" fill="white" stroke="#a5b4fc"/>
+  <text x="250" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">BrightFlow CRM</text>
+  <text x="250" y="185" text-anchor="middle" font-size="11" fill="#475569">Deals: Company, Stage, Estimated Value, Category, Score, Date Opened</text>
+  <text x="250" y="200" text-anchor="middle" font-size="11" fill="#475569">Contacts: Name, Email, Company, Category, Score, Date Added</text>
+  <text x="250" y="217" text-anchor="middle" font-size="10" fill="#64748b">Written to by Project 1 · watched by Project 2</text>
+
+  <rect x="460" y="145" width="360" height="85" rx="8" fill="white" stroke="#a5b4fc"/>
+  <text x="640" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">BDOS Automation Log</text>
+  <text x="640" y="185" text-anchor="middle" font-size="11" fill="#475569">Activity_Log, Error_Log (shared, Project 1)</text>
+  <text x="640" y="200" text-anchor="middle" font-size="11" fill="#475569">Onboarding_Status (new, Project 2)</text>
+  <text x="640" y="217" text-anchor="middle" font-size="10" fill="#64748b">Separate spreadsheet file from BrightFlow CRM</text>
+
+  <rect x="850" y="145" width="380" height="85" rx="8" fill="white" stroke="#a5b4fc"/>
+  <text x="1040" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Make for Google Sheets (add-on)</text>
+  <text x="1040" y="188" text-anchor="middle" font-size="11" fill="#475569">Installed in BrightFlow CRM. Calls Make's</text>
+  <text x="1040" y="203" text-anchor="middle" font-size="11" fill="#475569">webhook URL on a Stage cell edit — Sheets has</text>
+  <text x="1040" y="218" text-anchor="middle" font-size="11" fill="#475569">no native webhook of its own.</text>
+
+  <line x1="1040" y1="230" x2="1040" y2="270" stroke="#6366f1" stroke-width="2" marker-end="url(#a2)"/>
+
+  <!-- Automation layer -->
+  <rect x="40" y="280" width="1220" height="330" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="60" y="305" font-size="13" font-weight="700" fill="#15803d">Automation Layer — Make.com Scenario "BDOS - Client Onboarding"</text>
+
+  <rect x="900" y="325" width="330" height="60" rx="8" fill="#0ea5e9"/>
+  <text x="1065" y="347" text-anchor="middle" font-size="12" font-weight="700" fill="white">Watch Changes (webhook trigger)</text>
+  <text x="1065" y="365" text-anchor="middle" font-size="10" fill="#e0f2fe">Deals · Stage column</text>
+
+  <line x1="900" y1="355" x2="700" y2="355" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="470" y="325" width="220" height="60" rx="8" fill="#f59e0b"/>
+  <text x="580" y="350" text-anchor="middle" font-size="12" font-weight="700" fill="white">Router</text>
+  <text x="580" y="367" text-anchor="middle" font-size="10" fill="#fef3c7">Closed Won / else</text>
+
+  <line x1="470" y1="355" x2="300" y2="355" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="70" y="325" width="220" height="60" rx="8" fill="#0ea5e9"/>
+  <text x="180" y="347" text-anchor="middle" font-size="12" font-weight="700" fill="white">Search Rows</text>
+  <text x="180" y="365" text-anchor="middle" font-size="10" fill="#e0f2fe">Contacts, join on Company</text>
+
+  <line x1="180" y1="385" x2="180" y2="420" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="70" y="420" width="220" height="60" rx="8" fill="#6366f1"/>
+  <text x="180" y="442" text-anchor="middle" font-size="12" font-weight="700" fill="white">Google Gemini AI</text>
+  <text x="180" y="460" text-anchor="middle" font-size="10" fill="#e0e7ff">gemini-2.5-flash-lite</text>
+
+  <line x1="290" y1="450" x2="360" y2="450" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="360" y="420" width="200" height="60" rx="8" fill="#8b5cf6"/>
+  <text x="460" y="442" text-anchor="middle" font-size="12" font-weight="700" fill="white">Set Variable</text>
+  <text x="460" y="460" text-anchor="middle" font-size="10" fill="#ede9fe">onboarding_tier</text>
+
+  <line x1="560" y1="450" x2="630" y2="450" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="630" y="420" width="220" height="60" rx="8" fill="#f59e0b"/>
+  <text x="740" y="442" text-anchor="middle" font-size="12" font-weight="700" fill="white">Google Drive</text>
+  <text x="740" y="460" text-anchor="middle" font-size="10" fill="#fef3c7">Root + 4 subfolders</text>
+
+  <line x1="850" y1="450" x2="920" y2="450" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="920" y="420" width="280" height="60" rx="8" fill="#0ea5e9"/>
+  <text x="1060" y="442" text-anchor="middle" font-size="12" font-weight="700" fill="white">Add a Row</text>
+  <text x="1060" y="460" text-anchor="middle" font-size="10" fill="#e0f2fe">Onboarding_Status</text>
+
+  <line x1="1060" y1="480" x2="1060" y2="515" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="900" y="515" width="150" height="55" rx="8" fill="#0369a1"/>
+  <text x="975" y="538" text-anchor="middle" font-size="11" font-weight="700" fill="white">Outlook</text>
+  <text x="975" y="554" text-anchor="middle" font-size="9" fill="#bae6fd">Send email</text>
+
+  <line x1="900" y1="542" x2="850" y2="542" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="700" y="515" width="150" height="55" rx="8" fill="#0ea5e9"/>
+  <text x="775" y="538" text-anchor="middle" font-size="11" font-weight="700" fill="white">Update a Row</text>
+  <text x="775" y="554" text-anchor="middle" font-size="9" fill="#e0f2fe">Email Sent → true</text>
+
+  <line x1="700" y1="542" x2="650" y2="542" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="490" y="515" width="150" height="55" rx="8" fill="#10b981"/>
+  <text x="565" y="538" text-anchor="middle" font-size="11" font-weight="700" fill="white">Telegram</text>
+  <text x="565" y="554" text-anchor="middle" font-size="9" fill="#d1fae5">Coordinator alert</text>
+
+  <!-- shared logging -->
+  <rect x="70" y="515" width="360" height="60" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="250" y="535" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Every module (11) → HTTP → Log Activity</text>
+  <text x="250" y="551" text-anchor="middle" font-size="10" fill="#7f1d1d">Retry directive on failure → Error Handler</text>
+  <text x="250" y="565" text-anchor="middle" font-size="9" fill="#7f1d1d">(shared scenarios from Project 1)</text>
+
+  <!-- External services layer -->
+  <rect x="40" y="630" width="1220" height="180" rx="10" fill="#fdf4ff" stroke="#e9d5ff"/>
+  <text x="60" y="655" font-size="13" font-weight="700" fill="#7e22ce">External Services</text>
+
+  <rect x="70" y="675" width="220" height="100" rx="8" fill="white" stroke="#d8b4fe"/>
+  <text x="180" y="700" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Google Gemini API</text>
+  <text x="180" y="720" text-anchor="middle" font-size="10" fill="#475569">Native Make module</text>
+  <text x="180" y="735" text-anchor="middle" font-size="10" fill="#475569">Returns parsed JSON</text>
+  <text x="180" y="750" text-anchor="middle" font-size="10" fill="#475569">directly under Result —</text>
+  <text x="180" y="765" text-anchor="middle" font-size="10" fill="#475569">no separate parser needed</text>
+
+  <rect x="330" y="675" width="220" height="100" rx="8" fill="white" stroke="#d8b4fe"/>
+  <text x="440" y="700" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Google Drive</text>
+  <text x="440" y="720" text-anchor="middle" font-size="10" fill="#475569">BrightFlow Clients</text>
+  <text x="440" y="735" text-anchor="middle" font-size="10" fill="#475569">parent folder, one</text>
+  <text x="440" y="750" text-anchor="middle" font-size="10" fill="#475569">root + 4 subfolders</text>
+  <text x="440" y="765" text-anchor="middle" font-size="10" fill="#475569">per client</text>
+
+  <rect x="590" y="675" width="220" height="100" rx="8" fill="white" stroke="#d8b4fe"/>
+  <text x="700" y="700" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Microsoft 365 (Outlook)</text>
+  <text x="700" y="720" text-anchor="middle" font-size="10" fill="#475569">Welcome email, HTML body</text>
+  <text x="700" y="735" text-anchor="middle" font-size="10" fill="#475569">Project 2 onward uses</text>
+  <text x="700" y="750" text-anchor="middle" font-size="10" fill="#475569">Outlook; Project 1 keeps</text>
+  <text x="700" y="765" text-anchor="middle" font-size="10" fill="#475569">its existing Gmail module</text>
+
+  <rect x="850" y="675" width="220" height="100" rx="8" fill="white" stroke="#d8b4fe"/>
+  <text x="960" y="700" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Telegram Bot API</text>
+  <text x="960" y="720" text-anchor="middle" font-size="10" fill="#475569">Shared bot from Project 1</text>
+  <text x="960" y="735" text-anchor="middle" font-size="10" fill="#475569">Coordinator alerts and</text>
+  <text x="960" y="750" text-anchor="middle" font-size="10" fill="#475569">error notifications</text>
+
+  <rect x="1090" y="675" width="130" height="100" rx="8" fill="white" stroke="#d8b4fe"/>
+  <text x="1155" y="700" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Make Webhooks</text>
+  <text x="1155" y="720" text-anchor="middle" font-size="10" fill="#475569">Log Activity</text>
+  <text x="1155" y="735" text-anchor="middle" font-size="10" fill="#475569">Error Handler</text>
+  <text x="1155" y="750" text-anchor="middle" font-size="10" fill="#475569">(shared, Project 1)</text>
+
+  <text x="650" y="825" text-anchor="middle" font-size="11" fill="#94a3b8">Free-tier constraint: 2 active scenarios max — Log Activity and Error Handler can't both stay on alongside this scenario during error-path testing</text>
+</svg>
