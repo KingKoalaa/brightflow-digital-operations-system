@@ -1,0 +1,154 @@
+<svg viewBox="0 0 1400 1350" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="1350" fill="#f8fafc"/>
+  <text x="700" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Project 3: AI Operations Assistant — Workflow</text>
+  <text x="700" y="64" text-anchor="middle" font-size="13" fill="#64748b">BrightFlow Digital Operations System (BDOS)</text>
+  <rect x="560.0" y="95" width="280" height="56" rx="8" fill="#0ea5e9"/>
+  <text x="700.0" y="120.0" text-anchor="middle" font-size="13" font-weight="600" fill="white">Google Forms — Watch Responses</text>
+  <text x="700.0" y="138.0" text-anchor="middle" font-size="11" fill="#e0f2fe">BrightFlow Meeting Debrief Intake</text>
+
+  <line x1="700" y1="151" x2="700" y2="180" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <polygon points="700,180 780,215 700,250 620,215" fill="#f59e0b"/>
+  <text x="700" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="white">Router</text>
+  <text x="700" y="270" text-anchor="middle" font-size="11" fill="#64748b">Transcript present?</text>
+
+  <line x1="780" y1="215" x2="990" y2="215" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="890" y="202" text-anchor="middle" font-size="11" fill="#64748b">no</text>
+
+  <rect x="990" y="185" width="330" height="70" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text font-weight='700' x="1155" y="206" text-anchor="middle" font-size="11" fill="#b91c1c">Missing Transcript Path</text>
+
+  <text x="1155" y="222" text-anchor="middle" font-size="10" fill="#7f1d1d">Set Variable → HTTP Error Handler →</text>
+
+  <text x="1155" y="236" text-anchor="middle" font-size="10" fill="#7f1d1d">Telegram Alert · no AI call, no email</text>
+
+  <text x="1155" y="249" text-anchor="middle" font-size="9" fill="#b91c1c">Logs to Error_Log, not Activity_Log</text>
+
+  <line x1="700" y1="250" x2="700" y2="280" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="740" y="270" text-anchor="start" font-size="11" fill="#64748b">= yes</text>
+
+  <rect x="560.0" y="280" width="280" height="56" rx="8" fill="#0ea5e9"/>
+  <text x="700.0" y="305.0" text-anchor="middle" font-size="13" font-weight="600" fill="white">Google Sheets — Search Rows</text>
+  <text x="700.0" y="323.0" text-anchor="middle" font-size="11" fill="#e0f2fe">Contacts · matched by Company</text>
+
+  <line x1="700" y1="336" x2="700" y2="365" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <polygon points="700,365 780,400 700,435 620,400" fill="#f59e0b"/>
+  <text x="700" y="404" text-anchor="middle" font-size="12" font-weight="700" fill="white">Router</text>
+  <text x="700" y="455" text-anchor="middle" font-size="11" fill="#64748b">Contact found?</text>
+
+  <line x1="780" y1="400" x2="990" y2="400" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="890" y="387" text-anchor="middle" font-size="11" fill="#64748b">no</text>
+
+  <rect x="990" y="370" width="330" height="70" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text font-weight='700' x="1155" y="391" text-anchor="middle" font-size="11" fill="#b91c1c">Contact Not Found Path</text>
+
+  <text x="1155" y="407" text-anchor="middle" font-size="10" fill="#7f1d1d">Set Variable → HTTP Error Handler →</text>
+
+  <text x="1155" y="421" text-anchor="middle" font-size="10" fill="#7f1d1d">Telegram Alert · no email sent</text>
+
+  <text x="1155" y="434" text-anchor="middle" font-size="9" fill="#b91c1c">Logs to Error_Log, not Activity_Log</text>
+
+  <line x1="700" y1="435" x2="700" y2="465" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="740" y="455" text-anchor="start" font-size="11" fill="#64748b">= yes</text>
+
+  <rect x="560.0" y="465" width="280" height="56" rx="8" fill="#8b5cf6"/>
+  <text x="700.0" y="490.0" text-anchor="middle" font-size="13" font-weight="600" fill="white">Set Multiple Variables</text>
+  <text x="700.0" y="508.0" text-anchor="middle" font-size="11" fill="#ede9fe">Resolve 8 pre-AI chips</text>
+
+  <line x1="700" y1="521" x2="700" y2="550" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="560.0" y="550" width="280" height="56" rx="8" fill="#6366f1"/>
+  <text x="700.0" y="575.0" text-anchor="middle" font-size="13" font-weight="600" fill="white">Google Gemini AI</text>
+  <text x="700.0" y="593.0" text-anchor="middle" font-size="11" fill="#e0e7ff">gemini-2.5-flash-lite</text>
+
+  <line x1="700" y1="606" x2="700" y2="635" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="560.0" y="635" width="280" height="56" rx="8" fill="#0891b2"/>
+  <text x="700.0" y="660.0" text-anchor="middle" font-size="13" font-weight="600" fill="white">Parse JSON</text>
+  <text x="700.0" y="678.0" text-anchor="middle" font-size="11" fill="#cffafe">Structures Gemini's raw text reply</text>
+
+  <line x1="700" y1="691" x2="700" y2="720" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="560.0" y="720" width="280" height="56" rx="8" fill="#8b5cf6"/>
+  <text x="700.0" y="745.0" text-anchor="middle" font-size="13" font-weight="600" fill="white">Set Multiple Variables</text>
+  <text x="700.0" y="763.0" text-anchor="middle" font-size="11" fill="#ede9fe">Resolve 4 post-AI fields</text>
+
+  <line x1="700" y1="776" x2="700" y2="805" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="560.0" y="805" width="280" height="56" rx="8" fill="#475569"/>
+  <text x="700.0" y="830.0" text-anchor="middle" font-size="13" font-weight="600" fill="white">Iterator</text>
+  <text x="700.0" y="848.0" text-anchor="middle" font-size="11" fill="#e0f2fe">Loop over action_items array</text>
+
+  <line x1="700" y1="861" x2="700" y2="890" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="560.0" y="890" width="280" height="56" rx="8" fill="#0ea5e9"/>
+  <text x="700.0" y="915.0" text-anchor="middle" font-size="13" font-weight="600" fill="white">Google Sheets — Add a Row</text>
+  <text x="700.0" y="933.0" text-anchor="middle" font-size="11" fill="#e0f2fe">Meeting_Tasks · one row per item</text>
+
+  <line x1="700" y1="946" x2="700" y2="975" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="560.0" y="975" width="280" height="56" rx="8" fill="#475569"/>
+  <text x="700.0" y="1000.0" text-anchor="middle" font-size="13" font-weight="600" fill="white">Array Aggregator</text>
+  <text x="700.0" y="1018.0" text-anchor="middle" font-size="11" fill="#e0f2fe">Closes loop · counts action items</text>
+
+  <line x1="700" y1="1031" x2="700" y2="1060" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="560.0" y="1060" width="280" height="56" rx="8" fill="#0369a1"/>
+  <text x="700.0" y="1085.0" text-anchor="middle" font-size="13" font-weight="600" fill="white">Microsoft 365 Email (Outlook)</text>
+  <text x="700.0" y="1103.0" text-anchor="middle" font-size="11" fill="#bae6fd">Client · cc account manager</text>
+
+  <line x1="700" y1="1116" x2="700" y2="1145" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="560.0" y="1145" width="280" height="56" rx="8" fill="#10b981"/>
+  <text x="700.0" y="1170.0" text-anchor="middle" font-size="13" font-weight="600" fill="white">Telegram — Send a Message</text>
+  <text x="700.0" y="1188.0" text-anchor="middle" font-size="11" fill="#d1fae5">Coordinator: meeting processed</text>
+
+  <rect x="990" y="890" width="330" height="80" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text font-weight='700' x="1155" y="911" text-anchor="middle" font-size="11" fill="#b91c1c">6 Activity_Log write points</text>
+
+  <text x="1155" y="928" text-anchor="middle" font-size="10" fill="#7f1d1d">Form received · Contact lookup · Gemini call ·</text>
+
+  <text x="1155" y="942" text-anchor="middle" font-size="10" fill="#7f1d1d">Tasks written · Email sent · Telegram sent</text>
+
+  <text x="1155" y="958" text-anchor="middle" font-size="9" fill="#b91c1c">Gemini + Outlook wrapped in Retry (2x, 1 min apart)</text>
+
+  <line x1="840" y1="918" x2="990" y2="918" stroke="#f87171" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowRed)"/>
+
+  <rect x="60" y="1260" width="14" height="14" fill="#0ea5e9"/>
+  <text x="80" y="1272" text-anchor="start" font-size="10" fill="#475569">Google Forms / Sheets</text>
+
+  <rect x="380" y="1260" width="14" height="14" fill="#6366f1"/>
+  <text x="400" y="1272" text-anchor="start" font-size="10" fill="#475569">AI generation</text>
+
+  <rect x="700" y="1260" width="14" height="14" fill="#0891b2"/>
+  <text x="720" y="1272" text-anchor="start" font-size="10" fill="#475569">Data transform</text>
+
+  <rect x="1020" y="1260" width="14" height="14" fill="#8b5cf6"/>
+  <text x="1040" y="1272" text-anchor="start" font-size="10" fill="#475569">Set Variable</text>
+
+  <rect x="60" y="1286" width="14" height="14" fill="#f59e0b"/>
+  <text x="80" y="1298" text-anchor="start" font-size="10" fill="#475569">Router</text>
+
+  <rect x="380" y="1286" width="14" height="14" fill="#475569"/>
+  <text x="400" y="1298" text-anchor="start" font-size="10" fill="#475569">Flow control</text>
+
+  <rect x="700" y="1286" width="14" height="14" fill="#0369a1"/>
+  <text x="720" y="1298" text-anchor="start" font-size="10" fill="#475569">Outlook</text>
+
+  <rect x="1020" y="1286" width="14" height="14" fill="#10b981"/>
+  <text x="1040" y="1298" text-anchor="start" font-size="10" fill="#475569">Telegram</text>
+
+</svg>

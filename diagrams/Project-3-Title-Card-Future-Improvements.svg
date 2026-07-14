@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1920" height="1080" fill="#0F172A"/>
+
+  <!-- Accent mark -->
+  <rect x="860" y="260" width="200" height="8" rx="4" fill="#6366F1"/>
+
+  <text x="960" y="360" font-size="56" font-weight="700" text-anchor="middle" fill="#F8FAFC">Future Improvements</text>
+
+  <!-- Bullet 1 -->
+  <circle cx="560" cy="520" r="6" fill="#818CF8"/>
+  <text x="590" y="530" font-size="30" font-weight="600" text-anchor="start" fill="#F8FAFC">Approval step before follow-up emails send</text>
+  <text x="590" y="570" font-size="20" font-weight="400" text-anchor="start" fill="#64748B">Give the account manager a review layer before anything reaches the client</text>
+
+  <!-- Bullet 2 -->
+  <circle cx="560" cy="680" r="6" fill="#818CF8"/>
+  <text x="590" y="690" font-size="30" font-weight="600" text-anchor="start" fill="#F8FAFC">Automatic transcript retrieval</text>
+  <text x="590" y="730" font-size="20" font-weight="400" text-anchor="start" fill="#64748B">Pull transcripts directly from a meeting tool once BrightFlow standardizes on one</text>
+</svg>

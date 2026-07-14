@@ -1,0 +1,129 @@
+<svg viewBox="0 0 1300 900" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="900" fill="#f8fafc"/>
+  <text x="650" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Project 3: AI Operations Assistant — Architecture</text>
+  <text x="650" y="64" text-anchor="middle" font-size="13" fill="#64748b">Systems, connections, and where data lives</text>
+  <rect x="40" y="100" width="1220" height="140" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="60" y="125" font-size="13" font-weight="700" fill="#4338ca">Data Layer — Google Sheets</text>
+  <rect x="70" y="145" width="360" height="80" rx="8" fill="white" stroke="#a5b4fc"/>
+  <text x="250.0" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">BrightFlow CRM</text>
+  <text x="250.0" y="185" text-anchor="middle" font-size="10" fill="#475569">Contacts: Company, Name, Email</text>
+  <text x="250.0" y="200" text-anchor="middle" font-size="10" fill="#475569">Read only — matched via Search Rows</text>
+
+  <rect x="460" y="145" width="360" height="80" rx="8" fill="white" stroke="#a5b4fc"/>
+  <text x="640.0" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">BDOS Automation Log</text>
+  <text x="640.0" y="185" text-anchor="middle" font-size="10" fill="#475569">Activity_Log, Error_Log (shared, Project 1)</text>
+  <text x="640.0" y="200" text-anchor="middle" font-size="10" fill="#475569">Meeting_Tasks (new, Project 3)</text>
+
+  <rect x="850" y="145" width="380" height="80" rx="8" fill="white" stroke="#a5b4fc"/>
+  <text x="1040.0" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">BrightFlow Meeting Debrief Intake</text>
+  <text x="1040.0" y="185" text-anchor="middle" font-size="10" fill="#475569">Google Form + response sheet.</text>
+  <text x="1040.0" y="200" text-anchor="middle" font-size="10" fill="#475569">Client / Company dropdown populated from</text>
+  <text x="1040.0" y="215" text-anchor="middle" font-size="10" fill="#475569">Contacts via a manually-run Apps Script.</text>
+
+  <line x1="1040" y1="225" x2="1040" y2="265" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="40" y="275" width="1220" height="330" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="60" y="300" font-size="13" font-weight="700" fill="#15803d">Automation Layer — Make.com Scenario "BDOS — Project 3 — AI Operations Assistant"</text>
+  <rect x="900" y="320" width="330" height="60" rx="8" fill="#0ea5e9"/>
+  <text x="1065.0" y="348.0" text-anchor="middle" font-size="12" font-weight="700" fill="white">Watch Responses (trigger)</text>
+  <text x="1065.0" y="366.0" text-anchor="middle" font-size="10" fill="#e0f2fe">Meeting Debrief Intake form</text>
+
+  <line x1="900" y1="350" x2="700" y2="350" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="470" y="320" width="220" height="60" rx="8" fill="#f59e0b"/>
+  <text x="580.0" y="348.0" text-anchor="middle" font-size="12" font-weight="700" fill="white">Router × 2</text>
+  <text x="580.0" y="366.0" text-anchor="middle" font-size="10" fill="#e0f2fe">Transcript? · Contact found?</text>
+
+  <line x1="470" y1="350" x2="300" y2="350" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="70" y="320" width="220" height="60" rx="8" fill="#0ea5e9"/>
+  <text x="180.0" y="348.0" text-anchor="middle" font-size="12" font-weight="700" fill="white">Search Rows</text>
+  <text x="180.0" y="366.0" text-anchor="middle" font-size="10" fill="#e0f2fe">Contacts, join on Company</text>
+
+  <line x1="180" y1="380" x2="180" y2="415" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="70" y="415" width="220" height="60" rx="8" fill="#8b5cf6"/>
+  <text x="180.0" y="443.0" text-anchor="middle" font-size="12" font-weight="700" fill="white">Set Variables ×2</text>
+  <text x="180.0" y="461.0" text-anchor="middle" font-size="10" fill="#e0f2fe">Pre-AI · Post-AI</text>
+
+  <line x1="290" y1="445" x2="355" y2="445" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="355" y="415" width="190" height="60" rx="8" fill="#6366f1"/>
+  <text x="450.0" y="443.0" text-anchor="middle" font-size="12" font-weight="700" fill="white">Gemini AI</text>
+  <text x="450.0" y="461.0" text-anchor="middle" font-size="10" fill="#e0f2fe">gemini-2.5-flash-lite</text>
+
+  <line x1="545" y1="445" x2="610" y2="445" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="610" y="415" width="170" height="60" rx="8" fill="#0891b2"/>
+  <text x="695.0" y="443.0" text-anchor="middle" font-size="12" font-weight="700" fill="white">Parse JSON</text>
+  <text x="695.0" y="461.0" text-anchor="middle" font-size="10" fill="#e0f2fe">Structures raw text</text>
+
+  <line x1="780" y1="445" x2="845" y2="445" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="845" y="415" width="190" height="60" rx="8" fill="#475569"/>
+  <text x="940.0" y="443.0" text-anchor="middle" font-size="12" font-weight="700" fill="white">Iterator + Aggregator</text>
+  <text x="940.0" y="461.0" text-anchor="middle" font-size="10" fill="#e0f2fe">action_items loop</text>
+
+  <line x1="1035" y1="445" x2="1090" y2="445" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="1090" y="415" width="130" height="60" rx="8" fill="#0ea5e9"/>
+  <text x="1155.0" y="443.0" text-anchor="middle" font-size="11" font-weight="700" fill="white">Add a Row</text>
+  <text x="1155.0" y="461.0" text-anchor="middle" font-size="10" fill="#e0f2fe">Meeting_Tasks</text>
+
+  <line x1="1155" y1="480" x2="1155" y2="515" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="1000" y="515" width="220" height="55" rx="8" fill="#0369a1"/>
+  <text x="1110.0" y="540.5" text-anchor="middle" font-size="12" font-weight="700" fill="white">Outlook</text>
+  <text x="1110.0" y="558.5" text-anchor="middle" font-size="10" fill="#e0f2fe">Send email — client + cc AM</text>
+
+  <line x1="1000" y1="542" x2="850" y2="542" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="780" y="515" width="220" height="55" rx="8" fill="#10b981"/>
+  <text x="890.0" y="540.5" text-anchor="middle" font-size="12" font-weight="700" fill="white">Telegram</text>
+  <text x="890.0" y="558.5" text-anchor="middle" font-size="10" fill="#e0f2fe">Coordinator alert</text>
+
+  <rect x="70" y="515" width="360" height="60" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="250" y="535" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">6 modules → HTTP → Log Activity</text>
+  <text x="250" y="551" text-anchor="middle" font-size="10" fill="#7f1d1d">Retry (Gemini, Outlook) on failure → Error Handler</text>
+  <text x="250" y="565" text-anchor="middle" font-size="9" fill="#7f1d1d">(shared scenarios from Project 1)</text>
+  <rect x="40" y="630" width="1220" height="180" rx="10" fill="#fdf4ff" stroke="#e9d5ff"/>
+  <text x="60" y="655" font-size="13" font-weight="700" fill="#7e22ce">External Services</text>
+  <rect x="70" y="675" width="220" height="100" rx="8" fill="white" stroke="#a5b4fc"/>
+  <text x="180.0" y="697" text-anchor="middle" font-size="13" font-weight="700" fill="#581c87">Google Gemini API</text>
+  <text x="180.0" y="715" text-anchor="middle" font-size="10" fill="#475569">Native Make module</text>
+  <text x="180.0" y="730" text-anchor="middle" font-size="10" fill="#475569">Returns Text under</text>
+  <text x="180.0" y="745" text-anchor="middle" font-size="10" fill="#475569">Candidates.Content.Parts</text>
+  <text x="180.0" y="760" text-anchor="middle" font-size="10" fill="#475569">Parsed via a JSON Parse module</text>
+
+  <rect x="330" y="675" width="220" height="100" rx="8" fill="white" stroke="#a5b4fc"/>
+  <text x="440.0" y="697" text-anchor="middle" font-size="13" font-weight="700" fill="#581c87">Microsoft 365 (Outlook)</text>
+  <text x="440.0" y="715" text-anchor="middle" font-size="10" fill="#475569">Follow-up email, plain text</text>
+  <text x="440.0" y="730" text-anchor="middle" font-size="10" fill="#475569">Project 2 onward uses Outlook;</text>
+  <text x="440.0" y="745" text-anchor="middle" font-size="10" fill="#475569">Project 1 keeps its existing</text>
+  <text x="440.0" y="760" text-anchor="middle" font-size="10" fill="#475569">Gmail module</text>
+
+  <rect x="590" y="675" width="220" height="100" rx="8" fill="white" stroke="#a5b4fc"/>
+  <text x="700.0" y="697" text-anchor="middle" font-size="13" font-weight="700" fill="#581c87">Telegram Bot API</text>
+  <text x="700.0" y="715" text-anchor="middle" font-size="10" fill="#475569">Shared bot from Project 1</text>
+  <text x="700.0" y="730" text-anchor="middle" font-size="10" fill="#475569">Coordinator alerts and</text>
+  <text x="700.0" y="745" text-anchor="middle" font-size="10" fill="#475569">error notifications</text>
+
+  <rect x="850" y="675" width="190" height="100" rx="8" fill="white" stroke="#a5b4fc"/>
+  <text x="945.0" y="697" text-anchor="middle" font-size="13" font-weight="700" fill="#581c87">Make Webhooks</text>
+  <text x="945.0" y="715" text-anchor="middle" font-size="10" fill="#475569">Log Activity</text>
+  <text x="945.0" y="730" text-anchor="middle" font-size="10" fill="#475569">Error Handler</text>
+  <text x="945.0" y="745" text-anchor="middle" font-size="10" fill="#475569">(shared, Project 1)</text>
+
+  <rect x="1090" y="675" width="130" height="100" rx="8" fill="white" stroke="#a5b4fc"/>
+  <text x="1155.0" y="697" text-anchor="middle" font-size="13" font-weight="700" fill="#581c87">Apps Script</text>
+  <text x="1155.0" y="715" text-anchor="middle" font-size="10" fill="#475569">Bound to the response sheet</text>
+  <text x="1155.0" y="730" text-anchor="middle" font-size="10" fill="#475569">Manually refreshes the form's</text>
+  <text x="1155.0" y="745" text-anchor="middle" font-size="10" fill="#475569">Company dropdown from Contacts</text>
+
+  <text x="650" y="875" text-anchor="middle" font-size="11" fill="#94a3b8">Free-tier constraint: 2 active scenarios max — Error Handler activates only during error-path testing, alongside this scenario</text>
+</svg>
