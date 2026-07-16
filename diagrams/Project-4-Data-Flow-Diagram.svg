@@ -1,0 +1,74 @@
+<svg viewBox="0 0 1300 700" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="700" fill="#f8fafc"/>
+  <text x="650" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Project 4: Executive Dashboard — Data Flow</text>
+  <text x="650" y="64" text-anchor="middle" font-size="13" fill="#64748b">What field feeds what, from source to output</text>
+
+  <text x="330" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Dashboard_Summary Formula Flow (Sheets only)</text>
+  <text x="970" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Health Check Epoch / Diff Flow (Make)</text>
+
+  <rect x="40" y="100" width="580" height="140" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="330" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Source Tabs</text>
+  <text x="60" y="145" font-size="10" fill="#334155">_Import_Deals (via IMPORTRANGE) → Stage, Estimated Value</text>
+  <text x="60" y="162" font-size="10" fill="#334155">_Import_Contacts (via IMPORTRANGE) → Company</text>
+  <text x="60" y="179" font-size="10" fill="#334155">Onboarding_Status.Status → quoted string</text>
+  <text x="60" y="196" font-size="10" fill="#334155">Meeting_Tasks.Status → unquoted string</text>
+  <text x="60" y="213" font-size="10" fill="#334155">Deals.Stage confirmed values: Open · Closed Won · Lost</text>
+
+  <line x1="330" y1="240" x2="330" y2="270" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="40" y="270" width="580" height="125" rx="8" fill="#0891b2"/>
+  <text x="330" y="293" text-anchor="middle" font-size="12" font-weight="700" fill="white">Dashboard_Summary Formulas (row 3)</text>
+  <text x="60" y="313" font-size="10" fill="#cffafe">A3 SUMIFS Open · B3 SUMIFS Closed Won · C3 SUMIFS Lost</text>
+  <text x="60" y="330" font-size="10" fill="#cffafe">D3 IFERROR(win rate) · E3 COUNTA(UNIQUE(Contacts))</text>
+  <text x="60" y="347" font-size="10" fill="#cffafe">F3/G3 COUNTIFS with doubled-quote match (quoted Status)</text>
+  <text x="60" y="364" font-size="10" fill="#cffafe">H3 IFERROR(task completion) · J3/K3 raw counts for chart</text>
+  <text x="60" y="381" font-size="10" fill="#cffafe">I3 NOW()</text>
+
+  <line x1="330" y1="395" x2="330" y2="425" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="40" y="425" width="580" height="110" rx="8" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="330" y="448" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">Dashboard_Summary — Live Cells + Charts</text>
+  <text x="60" y="468" font-size="10" fill="#0c4a6e">A3:C3 → Pipeline by Stage column chart</text>
+  <text x="60" y="485" font-size="10" fill="#0c4a6e">J3:K3 → Task Completion donut/column chart</text>
+  <text x="60" y="502" font-size="10" fill="#0c4a6e">D3, H3 formatted Percent · I3 formatted Date time</text>
+
+  <rect x="680" y="100" width="580" height="140" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="970" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Search Rows Output (×4, most recent row)</text>
+  <text x="700" y="145" font-size="10" fill="#334155">Contacts.Date Added → quoted, date-only</text>
+  <text x="700" y="162" font-size="10" fill="#334155">Deals.Date Opened → quoted, date-only</text>
+  <text x="700" y="179" font-size="10" fill="#334155">Onboarding_Status.Timestamp → quoted, ISO 8601</text>
+  <text x="700" y="196" font-size="10" fill="#334155">Meeting_Tasks.Timestamp → quoted, ISO 8601</text>
+  <text x="700" y="213" font-size="10" fill="#334155">All four confirmed quoted during build — not just 2 as planned</text>
+
+  <line x1="970" y1="240" x2="970" y2="270" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="680" y="270" width="580" height="125" rx="8" fill="#8b5cf6"/>
+  <text x="970" y="293" text-anchor="middle" font-size="12" font-weight="700" fill="white">Set Multiple Variables — Epoch Conversion</text>
+  <text x="700" y="313" font-size="9" fill="#ede9fe">parseNumber(formatDate(parseDate(replace(field,"\"",""), fmt),"X"))</text>
+  <text x="700" y="330" font-size="10" fill="#ede9fe">Contacts/Deals format: YYYY-MM-DD</text>
+  <text x="700" y="347" font-size="10" fill="#ede9fe">Onboarding/Meeting_Tasks format: YYYY-MM-DDTHH:mm:ss.SSSZ</text>
+  <text x="700" y="364" font-size="10" fill="#ede9fe">+ epoch_now = parseNumber(formatDate(now,"X"))</text>
+
+  <line x1="970" y1="395" x2="970" y2="425" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="680" y="425" width="580" height="75" rx="8" fill="#8b5cf6"/>
+  <text x="970" y="448" text-anchor="middle" font-size="12" font-weight="700" fill="white">Set Multiple Variables — Diff (separate module)</text>
+  <text x="700" y="466" font-size="10" fill="#ede9fe">diff_X = epoch_now − epoch_X, in seconds</text>
+  <text x="700" y="482" font-size="9" fill="#ede9fe">Split into 2 modules: variables can't reference siblings in the same module</text>
+
+  <line x1="970" y1="500" x2="970" y2="530" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="680" y="530" width="580" height="105" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="970" y="553" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Router — Native OR-Rule Filter</text>
+  <text x="700" y="573" font-size="10" fill="#78350f">diff_contacts / diff_deals &gt; 604800 (7 days)</text>
+  <text x="700" y="590" font-size="10" fill="#78350f">diff_onboarding / diff_meeting_tasks &gt; 259200 (3 days)</text>
+  <text x="700" y="607" font-size="9" fill="#78350f">Not Stale = fallback route (no inline is_stale formula used)</text>
+
+  <text x="650" y="655" text-anchor="middle" font-size="10" fill="#94a3b8">Two independent data flows: Dashboard_Summary is pure Sheets formulas (left) —</text>
+  <text x="650" y="670" text-anchor="middle" font-size="10" fill="#94a3b8">the Health Check scenario (right) reads the same source tabs independently to compute staleness</text>
+</svg>
