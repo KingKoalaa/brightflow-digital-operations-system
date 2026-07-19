@@ -17,7 +17,7 @@ A day-long response gap costs deals that a ten-minute response gap wouldn't. Bey
 - **Google Forms** — the single intake point
 - **Google Gemini AI** (`gemini-2.5-flash-lite`) — reads each submission, assigns a category, scores it 1-10
 - **Google Sheets** — writes to a Contacts tab and a Deals tab, the lightweight CRM this system feeds
-- **Gmail** — sends an automated reply matched to what the client actually asked for
+- **Microsoft 365 Email (Outlook)** — sends an automated reply matched to what the client actually asked for
 - **Telegram** — notifies the team the moment a lead comes in
 - **Make.com** — the automation platform running the whole flow
 
@@ -44,6 +44,8 @@ Response time drops from one to two days down to under ten minutes. Every lead g
 [Watch the walkthrough](https://youtu.be/boO8hyF81CQ)
 
 Covers the business problem, the manual process it replaces, a live lead submission end to end, and a forced-failure test showing the error handling in action.
+
+**Note:** this video was recorded when the scenario used Gmail for outbound email. The live scenario was later rebuilt to use Microsoft 365 Email (Outlook), matching the standard adopted from Project 2 onward, so every project in BDOS now runs on the same provider. The video wasn't re-recorded, since the change is a connector swap with no visible difference in the lead's experience or the system's behavior. This README, and every other document in this folder, reflects the current, live Outlook version.
 
 ---
 
