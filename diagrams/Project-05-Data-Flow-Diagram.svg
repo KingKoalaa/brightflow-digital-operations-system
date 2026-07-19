@@ -1,0 +1,97 @@
+<svg viewBox="0 0 1300 950" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <marker id="a3Red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1300" height="950" fill="#f8fafc"/>
+  <text x="650" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Project 5: Automation Monitoring System — Data Flow</text>
+  <text x="650" y="64" text-anchor="middle" font-size="13" fill="#64748b">What field feeds what, from source logs to alert</text>
+
+  <!-- Activity_Log source -->
+  <rect x="40" y="100" width="280" height="150" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="180" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Activity_Log</text>
+  <text x="60" y="145" font-size="11" fill="#334155">Project →</text>
+  <text x="60" y="163" font-size="11" fill="#334155">Timestamp (quote-stripped, parsed) →</text>
+  <text x="60" y="181" font-size="11" fill="#334155">Duration (ms), col H (quote-stripped) →</text>
+  <text x="60" y="199" font-size="11" fill="#334155">Details (quote-stripped, this project) →</text>
+  <text x="60" y="217" font-size="10" fill="#94a3b8">Scenario, Module, Status, Record ID (not used)</text>
+
+  <!-- Error_Log source -->
+  <rect x="40" y="280" width="280" height="130" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="180" y="303" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Error_Log</text>
+  <text x="60" y="325" font-size="11" fill="#334155">Project →</text>
+  <text x="60" y="343" font-size="11" fill="#334155">Timestamp, col J (parsed) →</text>
+  <text x="60" y="361" font-size="11" fill="#334155">used for 24h error count</text>
+  <text x="60" y="379" font-size="10" fill="#94a3b8">Error Type, Error Message, Retry Count (not used)</text>
+
+  <line x1="320" y1="175" x2="380" y2="175" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+  <line x1="180" y1="410" x2="180" y2="450" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <!-- Monitoring_Summary formula block -->
+  <rect x="380" y="150" width="280" height="260" rx="8" fill="#0ea5e9"/>
+  <text x="520" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="white">Monitoring_Summary formulas</text>
+  <text x="400" y="200" font-size="10" fill="#e0f2fe">Last Activity ← MAX(FILTER(Activity_Log.Timestamp,</text>
+  <text x="400" y="214" font-size="10" fill="#e0f2fe">Activity_Log.Project = row.Project))</text>
+  <text x="400" y="238" font-size="10" fill="#e0f2fe">Status ← per-project window vs. NOW() − Last Activity</text>
+  <text x="400" y="252" font-size="9" fill="#bae6fd">(12h/24h, 3d/7d, 2d/5d, 24h/48h — SDD §6)</text>
+  <text x="400" y="276" font-size="10" fill="#e0f2fe">Errors (24h) ← COUNTIFS(Error_Log.Project,</text>
+  <text x="400" y="290" font-size="10" fill="#e0f2fe">Error_Log.Timestamp &gt; NOW()−1)</text>
+  <text x="400" y="314" font-size="10" fill="#e0f2fe">Avg Duration 7d ← IFERROR(AVERAGEIFS(...), 0)</text>
+  <text x="400" y="336" font-size="10" fill="#e0f2fe">Duration Status ← current row's Duration vs.</text>
+  <text x="400" y="350" font-size="10" fill="#e0f2fe">2× the 7-day average → Anomaly / Normal / No Data</text>
+  <text x="400" y="374" font-size="9" fill="#bae6fd">No Data is expected until real Duration values exist</text>
+  <text x="400" y="388" font-size="9" fill="#bae6fd">(Version 2 calculation, or manually seeded test rows)</text>
+
+  <line x1="180" y1="450" x2="380" y2="200" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+  <line x1="520" y1="410" x2="520" y2="450" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <!-- Health Check reads the summary -->
+  <rect x="380" y="450" width="280" height="90" rx="8" fill="#8b5cf6"/>
+  <text x="520" y="475" text-anchor="middle" font-size="12" font-weight="700" fill="white">Health Check — Search Rows</text>
+  <text x="400" y="497" font-size="10" fill="#ede9fe">Reads all 4 Monitoring_Summary rows per cycle</text>
+  <text x="400" y="512" font-size="10" fill="#ede9fe">Iterator passes one row at a time to Router</text>
+  <text x="400" y="527" font-size="10" fill="#ede9fe">Router filters on Status, Errors (24h), Duration Status</text>
+
+  <line x1="520" y1="540" x2="520" y2="580" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <!-- Router outcome branches -->
+  <rect x="380" y="580" width="280" height="110" rx="8" fill="#dc2626"/>
+  <text x="520" y="603" text-anchor="middle" font-size="12" font-weight="700" fill="white">Matched conditions → alert fields</text>
+  <text x="400" y="625" font-size="10" fill="#fecaca">Alert Type ← Critical Stale / Error Spike /</text>
+  <text x="400" y="639" font-size="10" fill="#fecaca">Duration Anomaly</text>
+  <text x="400" y="659" font-size="10" fill="#fecaca">Project ← Monitoring_Summary.Project Name</text>
+  <text x="400" y="675" font-size="10" fill="#fecaca">Detail ← Last Activity Timestamp / Errors (24h) /</text>
+  <text x="400" y="689" font-size="9" fill="#fee2e2">threshold crossed, whichever branch matched</text>
+
+  <!-- Warning tier note, off to the side -->
+  <rect x="850" y="580" width="380" height="90" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4,3"/>
+  <text x="1040" y="603" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Warning tier — summary-only</text>
+  <text x="870" y="625" font-size="10" fill="#475569">Status = "Warning" has no Router branch here</text>
+  <text x="870" y="640" font-size="10" fill="#475569">Visible in Monitoring_Summary, no Telegram alert</text>
+  <text x="870" y="657" font-size="9" fill="#64748b">Deliberate: avoids alert fatigue on the lower tier</text>
+
+  <line x1="660" y1="620" x2="848" y2="620" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <line x1="520" y1="690" x2="520" y2="730" stroke="#334155" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <!-- Telegram message -->
+  <rect x="380" y="730" width="280" height="70" rx="8" fill="#10b981"/>
+  <text x="520" y="753" text-anchor="middle" font-size="12" font-weight="700" fill="white">Telegram message</text>
+  <text x="400" y="775" font-size="10" fill="#d1fae5">Text ← Alert Type + Project + Detail,</text>
+  <text x="400" y="789" font-size="10" fill="#d1fae5">templated per branch (SDD §2.1)</text>
+
+  <!-- Self-log path, separate from alert path -->
+  <line x1="180" y1="175" x2="180" y2="850" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="180" y1="850" x2="850" y2="850" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a3)"/>
+
+  <rect x="850" y="820" width="380" height="60" rx="8" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="1040" y="845" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Self-log row → back into Activity_Log</text>
+  <text x="1040" y="862" text-anchor="middle" font-size="10" fill="#0c4a6e">Project: "BDOS Monitoring" · Status: "Completed" · fires every cycle</text>
+
+  <text x="650" y="925" text-anchor="middle" font-size="11" fill="#94a3b8">Failure path (dashed red, not shown to scale): Health Check scenario error → Retry ×2 → BDOS Error Handler (shared, unmodified)</text>
+</svg>

@@ -20,7 +20,7 @@ The company profile, its team, its lead volume, its client budget range, lives i
 | 2 | [Client Onboarding](./Project-02-Client-Onboarding) | Live | New client setup takes hours of repetitive manual work |
 | 3 | [AI Operations Assistant](./Project-03-AI-Operations-Assistant) | Live | Meeting summaries and follow-ups eat into billable time |
 | 4 | [Executive Dashboard](./Project-04-Executive-Dashboard) | Live | Managers compiled weekly status reports by hand, and the founder had no way to check pipeline health without asking |
-| 5 | Automation Monitoring | Planned | Automation failures go unnoticed until a client asks why they never heard back |
+| 5 | [Automation Monitoring](./Project-05-Automation-Monitoring) | Live | Automation failures went unnoticed until a client asked why they never heard back |
 
 ---
 
